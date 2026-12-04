@@ -205,8 +205,62 @@ a.prow:hover .nm::before,a.prow:focus-visible .nm::before{transform:translateX(5
 .prow .ac{grid-column:1/-1;font-size:.9rem;line-height:1.5;color:var(--paper);padding-left:1.6em;text-indent:-1.6em;max-width:62ch}
 .prow .ac::before{content:'\2192';display:inline-block;width:1.6em;text-indent:0;color:var(--gold);font-family:system-ui,sans-serif}
 .prow .tg{grid-column:1/-1;font-family:var(--mono);font-size:12px;color:var(--gold);opacity:.85}
-.page.fog.open .pgroup{animation:up .8s cubic-bezier(.2,.7,.2,1) both}
-.page.fog.open .pgroup:nth-of-type(2){animation-delay:4.9s}.page.fog.open .pgroup:nth-of-type(3){animation-delay:5.05s}.page.fog.open .pgroup:nth-of-type(4){animation-delay:5.2s}.page.fog.open .pgroup:nth-of-type(5){animation-delay:5.35s}.page.fog.open .pgroup:nth-of-type(6){animation-delay:5.5s}.page.fog.open .pgroup:nth-of-type(7){animation-delay:5.65s}
+.ptabs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:30px 0 8px}
+.ptab{--c:#7fb3d5;position:relative;display:flex;align-items:center;gap:12px;text-align:left;padding:12px 14px;background:rgba(11,9,7,.55);border:1px solid rgba(243,233,210,.18);color:var(--paper);font:inherit;cursor:pointer;overflow:hidden;transition:border-color .3s,background .3s,transform .3s}
+.ptab::before{content:'';position:absolute;inset:0;opacity:0;background:radial-gradient(circle at 20% 50%,var(--c),transparent 70%);transition:opacity .35s;pointer-events:none}
+.ptab:hover,.ptab:focus-visible{border-color:var(--c);transform:translateY(-2px);outline:none}
+.ptab:hover::before,.ptab:focus-visible::before{opacity:.18}
+.ptab[aria-selected=true]{border-color:var(--c);background:rgba(11,9,7,.8)}
+.ptab[aria-selected=true]::before{opacity:.26}
+.ptab[aria-selected=true] .pn{color:var(--c)}
+.ptab svg{flex:none;width:36px;height:36px;color:var(--c);position:relative;overflow:visible}
+.ptab .pl{position:relative;display:flex;flex-direction:column;gap:3px;min-width:0}
+.ptab .pn{font-family:var(--mono);font-size:13px;line-height:1.25;transition:color .3s}
+.ptab .pc{font-family:var(--mono);font-size:11px;opacity:.55}
+.ptab svg *{fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.ptab svg .fl{fill:currentColor;stroke:none}
+.pgroups{margin-top:6px}
+.pgroup{display:none;margin-top:18px}
+.pgroup.on{display:block;animation:up .55s cubic-bezier(.2,.7,.2,1) both}
+.pgroup h3{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);margin:0}
+.pmeta{font-family:var(--mono);font-size:12px;opacity:.6;margin:0 0 4px}
+.page.fog.open .ptabs{animation:up .8s cubic-bezier(.2,.7,.2,1) 4.9s both}
+.page.fog.open .pgroups{animation:up .8s cubic-bezier(.2,.7,.2,1) 5.1s both}
+/* aerospace: plane flies an arc */
+.ic-aero .plane{offset-path:path('M3 29 Q18 -6 33 29');offset-rotate:auto;offset-distance:0%;fill:currentColor;stroke:none}
+.ptab:hover .ic-aero .plane,.ptab:focus-visible .ic-aero .plane{animation:fly 1.6s cubic-bezier(.4,0,.2,1) infinite}
+@keyframes fly{0%{offset-distance:0%;opacity:0}12%{opacity:1}88%{opacity:1}100%{offset-distance:100%;opacity:0}}
+/* turbomachinery: rotor spins */
+.ic-turbo .rotor{transform-origin:18px 18px;animation:spin .9s linear infinite paused}
+.ptab:hover .ic-turbo .rotor,.ptab:focus-visible .ic-turbo .rotor,.ptab[aria-selected=true] .ic-turbo .rotor{animation-play-state:running}
+@keyframes spin{to{transform:rotate(360deg)}}
+/* thermal: heat lines rise */
+.ic-heat .h1{stroke:#5fa8d3}.ic-heat .h2{stroke:#e8c17a}.ic-heat .h3{stroke:#e0603c}
+.ic-heat path{stroke-dasharray:7 5}
+.ptab:hover .ic-heat path,.ptab:focus-visible .ic-heat path{animation:rise 1s linear infinite}
+@keyframes rise{to{stroke-dashoffset:-24}}
+.ptab.t-heat::before{background:linear-gradient(90deg,#3b78a8,#e8c17a 55%,#e0603c)}
+.ptab.t-heat:hover::before{opacity:.22}
+/* nuclear: electrons orbit */
+.ic-nuc .el{offset-path:path('M18 18 m-15 0 a15 6 0 1 0 30 0 a15 6 0 1 0 -30 0');fill:currentColor;stroke:none;offset-distance:0%}
+.ic-nuc .el2{offset-path:path('M18 18 m-15 0 a15 6 0 1 0 30 0 a15 6 0 1 0 -30 0');offset-distance:0%}
+.ic-nuc .tilt{transform-origin:18px 18px;transform:rotate(60deg)}
+.ptab:hover .ic-nuc .el,.ptab:focus-visible .ic-nuc .el,.ptab[aria-selected=true] .ic-nuc .el{animation:orb 2.2s linear infinite}
+.ptab:hover .ic-nuc .el2,.ptab:focus-visible .ic-nuc .el2,.ptab[aria-selected=true] .ic-nuc .el2{animation:orb 2.2s linear infinite reverse}
+@keyframes orb{to{offset-distance:100%}}
+/* sensors: radar sweep */
+.ic-radar .sweep{transform-origin:18px 18px;animation:spin 2.4s linear infinite paused}
+.ic-radar .blip{fill:currentColor;stroke:none;opacity:0}
+.ptab:hover .ic-radar .sweep,.ptab:focus-visible .ic-radar .sweep,.ptab[aria-selected=true] .ic-radar .sweep{animation-play-state:running}
+.ptab:hover .ic-radar .blip,.ptab:focus-visible .ic-radar .blip{animation:blip 2.4s linear infinite}
+@keyframes blip{0%,30%{opacity:0}38%{opacity:1}80%{opacity:0}}
+/* design: blueprint lines draw */
+.ic-bp path,.ic-bp rect{stroke-dasharray:60;stroke-dashoffset:0}
+.ptab:hover .ic-bp .d,.ptab:focus-visible .ic-bp .d{animation:draw 1.4s ease-in-out infinite}
+@keyframes draw{0%{stroke-dashoffset:60}60%,100%{stroke-dashoffset:0}}
+.ptab.t-bp::before{background-image:linear-gradient(rgba(201,178,138,.5) 1px,transparent 1px),linear-gradient(90deg,rgba(201,178,138,.5) 1px,transparent 1px);background-size:10px 10px}
+.ptab.t-bp:hover::before{opacity:.18}
+@media(max-aspect-ratio:1/1){.ptabs{grid-template-columns:repeat(2,1fr)}}
 @media(max-aspect-ratio:1/1){
 .page.fog .frame{opacity:.3}
 .page.fog::after{background:none}
@@ -298,7 +352,16 @@ a.prow:hover .nm::before,a.prow:focus-visible .nm::before{transform:translateX(5
 <section class="page fog" id="projects">
   <div class="frame"><img src="wanderer.webp" alt="Wanderer above the Sea of Fog, oil painting by Caspar David Friedrich, c. 1818" width="2012" height="2576"></div>
   <div class="txt"><a class="back" href="#">&larr; Back</a><h2>Projects</h2><div class="rule"></div>
-<div class="pgroup"><h3>Aerospace and Flight</h3><ul>
+<div class="ptabs" role="tablist" aria-label="Project categories">
+<button class="ptab " role="tab" id="pt-aero" aria-controls="pg-aero" aria-selected="false" style="--c:#9fc5e8" data-n="aero"><svg class="ic-aero" viewBox="0 0 36 36" aria-hidden="true"><path d="M3 29 Q18 -6 33 29" stroke-dasharray="2 3" opacity=".55"/><path class="plane" d="M0 0 L-4 -2.4 L-4 2.4 Z M-1 0 L-5 -5 L-3 0 L-5 5 Z"/></svg><span class="pl"><span class="pn">Aerospace and Flight</span><span class="pc"></span></span></button>
+<button class="ptab " role="tab" id="pt-turbo" aria-controls="pg-turbo" aria-selected="false" style="--c:#8fd0b0" data-n="turbo"><svg class="ic-turbo" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="15" opacity=".5"/><g class="rotor"><ellipse cx="18" cy="9.5" rx="3.2" ry="6.5"/><ellipse cx="18" cy="9.5" rx="3.2" ry="6.5" transform="rotate(90 18 18)"/><ellipse cx="18" cy="9.5" rx="3.2" ry="6.5" transform="rotate(180 18 18)"/><ellipse cx="18" cy="9.5" rx="3.2" ry="6.5" transform="rotate(270 18 18)"/></g><circle class="fl" cx="18" cy="18" r="2.2"/></svg><span class="pl"><span class="pn">Turbomachinery</span><span class="pc"></span></span></button>
+<button class="ptab t-heat" role="tab" id="pt-heat" aria-controls="pg-heat" aria-selected="false" style="--c:#e8875a" data-n="heat"><svg class="ic-heat" viewBox="0 0 36 36" aria-hidden="true"><path class="h1" d="M8 31 C4 25 12 21 8 15 C5 10 10 7 8 3"/><path class="h2" d="M18 31 C14 25 22 21 18 15 C15 10 20 7 18 3"/><path class="h3" d="M28 31 C24 25 32 21 28 15 C25 10 30 7 28 3"/></svg><span class="pl"><span class="pn">F1 and Thermal</span><span class="pc"></span></span></button>
+<button class="ptab " role="tab" id="pt-nuc" aria-controls="pg-nuc" aria-selected="false" style="--c:#b79cf0" data-n="nuc"><svg class="ic-nuc" viewBox="0 0 36 36" aria-hidden="true"><ellipse cx="18" cy="18" rx="15" ry="6" opacity=".5"/><g class="tilt"><ellipse cx="18" cy="18" rx="15" ry="6" opacity=".5"/></g><circle class="fl" cx="18" cy="18" r="3"/><circle class="el" r="2.2"/><g class="tilt"><circle class="el el2" r="2.2"/></g></svg><span class="pl"><span class="pn">Nuclear, Physics and 3D</span><span class="pc"></span></span></button>
+<button class="ptab " role="tab" id="pt-sensors" aria-controls="pg-sensors" aria-selected="false" style="--c:#7ee08a" data-n="sensors"><svg class="ic-radar" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="15" opacity=".5"/><circle cx="18" cy="18" r="9" opacity=".4"/><path d="M3 18H33M18 3V33" opacity=".25"/><g class="sweep"><path d="M18 18 L18 3"/><path d="M18 18 L18 3 A15 15 0 0 1 28.6 7.4Z" fill="currentColor" stroke="none" opacity=".3"/></g><circle class="blip" cx="25" cy="11" r="2"/></svg><span class="pl"><span class="pn">Sensors and Fire Control</span><span class="pc"></span></span></button>
+<button class="ptab t-bp" role="tab" id="pt-design" aria-controls="pg-design" aria-selected="false" style="--c:#c9b28a" data-n="design"><svg class="ic-bp" viewBox="0 0 36 36" aria-hidden="true"><rect class="d" x="9" y="9" width="18" height="18" rx="1"/><path class="d" d="M9 4H27M9 2V6M27 2V6"/><path class="d" d="M32 9V27M30 9H34M30 27H34"/><circle cx="18" cy="18" r="4" opacity=".6"/></svg><span class="pl"><span class="pn">Engineering Design</span><span class="pc"></span></span></button>
+</div>
+<div class="pgroups">
+<div class="pgroup" role="tabpanel" id="pg-aero" aria-labelledby="pt-aero"><h3>Aerospace and Flight</h3><ul>
 <li><a class="prow" href="https://github.com/SirPicklee/fixed-wing-uav-px4-sitl-ros2" target="_blank" rel="noopener"><span class="nm">PX4 SITL and ROS 2 UAV</span><span class="go">GitHub</span><span class="ds">TB2-class fixed-wing UAV in PX4 v1.17 SITL, Gazebo Harmonic and ROS 2 Jazzy, with a custom aero plugin, an LQI offboard controller compared against PX4 TECS/NPFG, wind and turbulence Monte Carlo, Docker and CI.</span><span class="ac">In calm air, LQI + L1 held path deviation to 51 m RMS against 108 m for PX4 TECS/NPFG. Across 15 wind and turbulence cases the median was 68 m against 118 m, with PX4 left on generic untuned gains.</span><span class="tg">Python, PX4, Gazebo, ROS 2, Docker</span></a></li>
 <li><a class="prow" href="https://github.com/SirPicklee/f16-flight-dynamics" target="_blank" rel="noopener"><span class="nm">F-16 Flight Dynamics</span><span class="go">GitHub</span><span class="ds">Nonlinear 6-DoF F-16 flight dynamics model with trim, linearization, modal analysis, SAS design and validation against Stevens and Lewis.</span><span class="ac">Trim matches the Stevens and Lewis reference within 0.01 deg (elevator -0.7582 vs -0.7588 deg), and the pitch-loop Monte Carlo pass rate rose from 71.0% to 98.3% over 300 samples.</span><span class="tg">Python</span></a></li>
 <li><a class="prow" href="https://github.com/SirPicklee/uav-6dof-autopilot" target="_blank" rel="noopener"><span class="nm">UAV 6-DoF Autopilot</span><span class="go">GitHub</span><span class="ds">Fixed-wing UAV simulator with PID/LQI autopilot, L1 waypoint guidance, EKF sensor fusion and CI-verified tests.</span><span class="ac">L1 guidance cut cross-track error after turns from 128-184 m to about 35 m, and EKF position error fell from 4.26 m to 0.40 m under optimistic conditions.</span><span class="tg">Python</span></a></li>
@@ -308,37 +371,40 @@ a.prow:hover .nm::before,a.prow:focus-visible .nm::before{transform:translateX(5
 <li><a class="prow" href="https://github.com/SirPicklee/orbital-mechanics" target="_blank" rel="noopener"><span class="nm">Orbital Mechanics</span><span class="go">GitHub</span><span class="ds">Interactive 3D orbital mechanics simulator with Hohmann transfers, Lagrange points and real-time physics.</span><span class="tg">TypeScript, Three.js</span></a></li>
 <li><a class="prow" href="https://github.com/SirPicklee/kite-simulator" target="_blank" rel="noopener"><span class="nm">Kite Simulator</span><span class="go">GitHub</span><span class="ds">Full physics kite design and simulation tool.</span><span class="tg">HTML</span></a></li>
 </ul></div>
-<div class="pgroup"><h3>Turbomachinery</h3><ul>
+<div class="pgroup" role="tabpanel" id="pg-turbo" aria-labelledby="pt-turbo"><h3>Turbomachinery</h3><ul>
 <li><a class="prow" href="https://github.com/SirPicklee/jet-uav-engine-airframe-integration" target="_blank" rel="noopener"><span class="nm">Jet UAV Engine-Airframe Integration</span><span class="go">GitHub</span><span class="ds">Jet UAV mission performance from a map-based turbofan coupled with aero, 3-DoF dynamics and autopilot.</span><span class="ac">1.5% engine wear costs 38 km of mission radius.</span><span class="tg">Python</span></a></li>
 <li><a class="prow" href="https://github.com/SirPicklee/turbofan-cycle" target="_blank" rel="noopener"><span class="nm">Turbofan Cycle</span><span class="go">GitHub</span><span class="ds">Two-spool turbofan performance toolkit with design point, map-based off-design, ratings, transients, deterioration, gas path analysis, ICAO emissions and next-generation engine comparison.</span><span class="ac">Cruise TSFC of 0.611 lb/(lbf h) for a CFM56-7B class engine (reference about 0.63) and a 15.4% cruise fuel saving for the next-generation engine, using representative, non-manufacturer data.</span><span class="tg">Python</span></a></li>
 <li><a class="prow" href="https://github.com/SirPicklee/rotor67-cfd" target="_blank" rel="noopener"><span class="nm">Rotor 67 CFD</span><span class="go">GitHub</span><span class="ds">NASA Rotor 67 transonic fan: 3D RANS CFD with SU2 and a Python structured H-grid.</span><span class="ac">Near-peak CFD solution is within 1.2% in pressure ratio of the NASA measurement, and choke flow differs by 2.3% (34.17 vs 34.96 kg/s).</span><span class="tg">Python, SU2</span></a></li>
 <li><a class="prow" href="https://github.com/SirPicklee/transonic-fan" target="_blank" rel="noopener"><span class="nm">Transonic Fan</span><span class="go">GitHub</span><span class="ds">Transonic fan aerodynamic design toolkit with meanline design, loss models, CFD validation against NASA Rotor 67 and flutter screening.</span><span class="ac">With no coefficient fitted to the NASA rig data, the model predicts efficiency 0.931 against a measured 0.930 ± 0.017, with 8 of 9 spanwise probes inside the measurement uncertainty.</span><span class="tg">Python</span></a></li>
 </ul></div>
-<div class="pgroup"><h3>F1 and Thermal</h3><ul>
+<div class="pgroup" role="tabpanel" id="pg-heat" aria-labelledby="pt-heat"><h3>F1 and Thermal</h3><ul>
 <li><a class="prow" href="https://github.com/SirPicklee/f1-cfd-simulator" target="_blank" rel="noopener"><span class="nm">F1 CFD Simulator</span><span class="go">GitHub</span><span class="ds">Real-time 2D CFD simulator for F1 aerodynamics, using a D2Q9 Lattice Boltzmann Method with MRT collision and Smagorinsky LES turbulence.</span><span class="tg">Python</span></a></li>
 <li><a class="prow" href="https://github.com/SirPicklee/f1-drs-analysis" target="_blank" rel="noopener"><span class="nm">F1 DRS Analysis</span><span class="go">GitHub</span><span class="ds">Multi-physics simulation of the Formula 1 Drag Reduction System.</span><span class="tg">Python</span></a></li>
 <li><a class="prow" href="https://github.com/SirPicklee/f1-brake-thermal-analysis" target="_blank" rel="noopener"><span class="nm">F1 Brake Thermal Analysis</span><span class="go">GitHub</span><span class="ds">Thermal simulation platform for F1 brake discs.</span><span class="tg">Python</span></a></li>
 </ul></div>
-<div class="pgroup"><h3>Nuclear, Physics and 3D</h3><ul>
+<div class="pgroup" role="tabpanel" id="pg-nuc" aria-labelledby="pt-nuc"><h3>Nuclear, Physics and 3D</h3><ul>
 <li><a class="prow" href="https://github.com/SirPicklee/advanced-tokamak-simulator" target="_blank" rel="noopener"><span class="nm">Tokamak Simulator</span><span class="go">GitHub</span><span class="ds">Interactive 3D tokamak fusion reactor simulator with plasma physics, MHD modes and real-time diagnostics.</span><span class="tg">HTML, JavaScript</span></a></li>
 <li><a class="prow" href="https://github.com/SirPicklee/nuclear-turbine-3d" target="_blank" rel="noopener"><span class="nm">Nuclear Turbine 3D</span><span class="go">GitHub</span><span class="ds">Interactive 3D visualization of a nuclear power plant steam turbine train.</span><span class="tg">JavaScript</span></a></li>
 <li><a class="prow" href="https://github.com/SirPicklee/Helium" target="_blank" rel="noopener"><span class="nm">Helium Atom Simulator</span><span class="go">GitHub</span><span class="ds">Real-time helium atom simulator with a 2D Bohr model and 3D quantum orbital visualization.</span><span class="tg">C++, OpenGL</span></a></li>
 <li><a class="prow" href="https://github.com/SirPicklee/geo-explorer-3d" target="_blank" rel="noopener"><span class="nm">Geo Explorer 3D</span><span class="go">GitHub</span><span class="ds">Interactive 3D globe for exploring volcanoes and tsunamis.</span><span class="tg">HTML</span></a></li>
 </ul></div>
-<div class="pgroup"><h3>Sensors and Fire Control</h3><ul>
+<div class="pgroup" role="tabpanel" id="pg-sensors" aria-labelledby="pt-sensors"><h3>Sensors and Fire Control</h3><ul>
 <li><a class="prow" href="https://github.com/SirPicklee/fire-control-sim" target="_blank" rel="noopener"><span class="nm">Fire Control Simulation</span><span class="go">GitHub</span><span class="ds">Closed-loop counter-UAS fire control simulation with radar, thermal/EO and laser rangefinder sensor models, exterior ballistics and engagement Monte Carlo.</span><span class="tg">Python</span></a></li>
 <li><a class="prow" href="https://github.com/SirPicklee/laser-rangefinder" target="_blank" rel="noopener"><span class="nm">Laser Rangefinder</span><span class="go">GitHub</span><span class="ds">Pulsed laser rangefinder simulator covering link budget, APD noise, detection, timing, Monte Carlo range tables and eye safety at 905 and 1550 nm.</span><span class="tg">Python</span></a></li>
 <li><a class="prow" href="https://github.com/SirPicklee/sight-optics" target="_blank" rel="noopener"><span class="nm">Sight Optics</span><span class="go">GitHub</span><span class="ds">Sight optics simulation project.</span><span class="tg">Python</span></a></li>
 <li><a class="prow" href="https://github.com/SirPicklee/thermal-pipeline" target="_blank" rel="noopener"><span class="nm">Thermal Camera Pipeline</span><span class="go">GitHub</span><span class="ds">Physics-based thermal camera simulator and image processing pipeline with NUC, AGC, tracking and a range model.</span><span class="tg">Python</span></a></li>
 <li><a class="prow" href="https://github.com/SirPicklee/gimbal-stabilization" target="_blank" rel="noopener"><span class="nm">Gimbal Stabilization</span><span class="go">GitHub</span><span class="ds">Gimbal stabilization simulation project.</span><span class="tg">Python</span></a></li>
 <li><a class="prow" href="https://github.com/SirPicklee/lwir-stop-analysis" target="_blank" rel="noopener"><span class="nm">LWIR Stop Analysis</span><span class="go">GitHub</span><span class="ds">TOP analysis of a 50 mm f/1.25 LWIR objective — Zemax + Ansys</span><span class="tg">Python, Zemax, Ansys</span></a></li>
+<li><a class="prow" href="https://github.com/SirPicklee/rocket-plume-ir-signature" target="_blank" rel="noopener"><span class="nm">Rocket Plume IR Signature</span><span class="go">GitHub</span><span class="ds">End-to-end MWIR (3-5 µm) signature of a Merlin-1D-class LOX/RP-1 plume: NASA CEA, nozzle contour, structured mesh, Ansys Fluent CFD, line-of-sight gas radiation, atmosphere and sensor detection range.</span><span class="ac">All monitored CFD quantities stay within 1% GCI across three meshes. The 420 kW/sr side-on intensity gives about 380 km clear-air detection range for an assumed cooled MWIR camera, limited by line of sight rather than signal.</span><span class="tg">Python, Ansys Fluent, NASA CEA, RADCAL</span></a></li>
+<li><a class="prow" href="https://github.com/SirPicklee/aero-optics-turret" target="_blank" rel="noopener"><span class="nm">Aero-Optics Turret</span><span class="go">GitHub</span><span class="ds">Aero-optics of a hemisphere-on-cylinder turret: Fluent SBES density field to optical path difference, Strehl ratio and Zemax MTF of a 50 mm f/1.25 LWIR objective.</span><span class="ac">At Mach 0.4 a 40 mm aperture loses at most 2% LWIR MTF at 30 cyc/mm, even looking aft through the wake. Fluctuating aberration grows 23x between 60 and 150 degree look angles.</span><span class="tg">Python, Ansys Fluent, Zemax</span></a></li>
 </ul></div>
-<div class="pgroup"><h3>Engineering Design</h3><p class="note">Private projects, no public repository.</p><ul>
+<div class="pgroup" role="tabpanel" id="pg-design" aria-labelledby="pt-design"><h3>Engineering Design</h3><p class="note">Private projects, no public repository.</p><ul>
 <li><div class="prow"><span class="nm">Automotive Brake Disc</span><span class="go">Private</span><span class="ds">Thermal durability analysis and geometry optimization under high-cycle thermal loading.</span><span class="tg">SolidWorks, ANSYS</span></div></li>
 <li><div class="prow"><span class="nm">NPP Core Design</span><span class="go">Private</span><span class="ds">Nuclear power plant core design and neutronics analysis.</span><span class="tg">MATLAB</span></div></li>
 <li><div class="prow"><span class="nm">Concept Drone Design</span><span class="go">Private</span><span class="ds">Drone design with CAD modeling and flight simulation.</span><span class="tg">SolidWorks, CATIA</span></div></li>
 <li><div class="prow"><span class="nm">DIY Torpedo</span><span class="go">Private</span><span class="ds">Mechanical design and structural analysis of a torpedo.</span><span class="tg">SolidWorks, ANSYS</span></div></li>
 </ul></div>
+</div>
 </div>
 </section>
 <section class="page lib" id="certs">
@@ -573,6 +639,42 @@ a.prow:hover .nm::before,a.prow:focus-visible .nm::before{transform:translateX(5
   }
   addEventListener('hashchange', function(){ go(valid(location.hash.slice(1))); });
   go(valid(location.hash.slice(1)), true);
+})();
+</script>
+<script>
+(function(){
+  var tabs=[].slice.call(document.querySelectorAll('.ptab'));
+  if(!tabs.length) return;
+  function meta(g){
+    var rows=g.querySelectorAll('.prow'),n=rows.length,c={};
+    [].forEach.call(g.querySelectorAll('.tg'),function(t){t.textContent.split(',').forEach(function(x){x=x.trim();if(x)c[x]=(c[x]||0)+1;});});
+    var top=Object.keys(c).sort(function(a,b){return c[b]-c[a]||a.localeCompare(b);}).slice(0,4).join(', ');
+    return {n:n,top:top};
+  }
+  tabs.forEach(function(t){
+    var g=document.getElementById(t.getAttribute('aria-controls')),m=meta(g);
+    t.querySelector('.pc').textContent=m.n+(m.n===1?' project':' projects');
+    var p=document.createElement('p');p.className='pmeta';p.textContent=m.n+(m.n===1?' project':' projects')+(m.top?' \u00b7 '+m.top:'');
+    var h=g.querySelector('h3');h.insertAdjacentElement('afterend',p);
+  });
+  function pick(t,focus){
+    tabs.forEach(function(x){
+      var on=x===t;x.setAttribute('aria-selected',on?'true':'false');x.tabIndex=on?0:-1;
+      document.getElementById(x.getAttribute('aria-controls')).classList.toggle('on',on);
+    });
+    if(focus) t.focus();
+  }
+  tabs.forEach(function(t,i){
+    t.addEventListener('click',function(){pick(t);});
+    t.addEventListener('keydown',function(e){
+      var k=e.key,j=-1;
+      if(k==='ArrowRight'||k==='ArrowDown') j=(i+1)%tabs.length;
+      else if(k==='ArrowLeft'||k==='ArrowUp') j=(i-1+tabs.length)%tabs.length;
+      else if(k==='Home') j=0; else if(k==='End') j=tabs.length-1;
+      if(j>=0){e.preventDefault();pick(tabs[j],true);}
+    });
+  });
+  pick(tabs[0]);
 })();
 </script>
 </body>
